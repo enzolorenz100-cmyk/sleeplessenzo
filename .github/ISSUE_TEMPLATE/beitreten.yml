@@ -1,0 +1,55 @@
+name: Der Nachtschicht beitreten
+description: Trag dich ins Builder-Board auf sleeplessenzo.com ein (30 Plätze in Saison 1).
+title: "Beitritt"
+labels: ["beitritt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Die Nachtschicht** ist ein Board für Leute, die öffentlich bauen. Punkte gibt es für belegtes Liefern (einen öffentlichen Post oder Launch pro Tag), nicht für Follower.
+        Was du hier einträgst, steht **öffentlich** auf sleeplessenzo.com. Austreten: dieses Issue schließen, dann bist du beim nächsten Lauf vom Board.
+  - type: input
+    id: name
+    attributes:
+      label: Anzeigename
+      placeholder: z. B. Lea oder Lea K.
+    validations:
+      required: true
+  - type: input
+    id: handle
+    attributes:
+      label: Handle
+      description: Dein Handle auf der Plattform, auf der du postest (ohne @).
+      placeholder: lea.baut
+    validations:
+      required: true
+  - type: dropdown
+    id: plattform
+    attributes:
+      label: Plattform
+      options: [TikTok, Instagram, X, YouTube, LinkedIn, GitHub, Andere]
+    validations:
+      required: true
+  - type: input
+    id: profil
+    attributes:
+      label: Profil-Link
+      placeholder: https://www.tiktok.com/@lea.baut
+    validations:
+      required: true
+  - type: input
+    id: projekt
+    attributes:
+      label: Was baust du gerade?
+      placeholder: z. B. eine App für Vereine
+    validations:
+      required: true
+  - type: checkboxes
+    id: regeln
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Ich bin mindestens 18 Jahre alt.
+          required: true
+        - label: Mein Eintrag und meine Check-ins dürfen öffentlich auf sleeplessenzo.com stehen.
+          required: true

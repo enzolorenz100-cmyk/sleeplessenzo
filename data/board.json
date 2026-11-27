@@ -1,0 +1,29 @@
+{
+ "stand": "2026-11-27T01:43+01:00",
+ "woche_ab": "2026-11-23",
+ "plaetze": 30,
+ "belegt": 0,
+ "warteliste": 0,
+ "builder": [
+  {
+   "login": "enzolorenz100-cmyk",
+   "name": "Enzo",
+   "handle": "sleeplessenzo",
+   "plattform": "TikTok",
+   "profil": "https://www.tiktok.com/@sleeplessenzo",
+   "projekt": "Jarvis, 304 und diese Seite",
+   "host": true,
+   "seit": "2026-11-27",
+   "issue": null,
+   "lf": null,
+   "w": 0,
+   "vw": 0,
+   "m": 0,
+   "a": 0,
+   "streak": 0,
+   "heute": false,
+   "rang": null,
+   "delta": null
+  }
+ ]
+}

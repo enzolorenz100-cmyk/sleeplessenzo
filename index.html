@@ -386,6 +386,10 @@ tr.me{background:var(--blue-soft)!important}
 tr.me .who b::after{content:"  ich";font:500 11px var(--mono);color:var(--blue)}
 .cnote{margin:0 20px 16px;padding:12px 14px;border-radius:10px;background:var(--blue-soft);font-size:13.5px;color:var(--fg)}
 .cnote[hidden]{display:none}
+#lbt td.empty{padding:28px 20px;color:var(--mut);font-size:14px}
+#lbt .lfv{color:var(--mut)}
+.who a{color:var(--mut);text-decoration:none}.who a:hover{color:var(--blue)}
+#lbt td.rk{white-space:nowrap}
 </style>
 <canvas id="grid" aria-hidden="true"></canvas>
 <div class="navbar"><div class="navwrap"><nav class="nav" aria-label="Hauptnavigation">
@@ -509,7 +513,7 @@ tr.me .who b::after{content:"  ich";font:500 11px var(--mono);color:var(--blue)}
 </li><li class="pr">
 <span class="pn num">06</span>
 <h3>Augenweide</h3>
-<p>Webdesign für Unternehmen, mit meinem Partner aufgebaut. Erst siehst du die Vorschau, dann entscheidest du.</p>
+<p>Webdesign für Unternehmen. Erst siehst du die Vorschau, dann entscheidest du.</p>
 <span class="st st-live"><i></i>live</span>
 <span class="kw num">VORSCHAU</span>
 <span class="pl"><a class="tl" href="augenweide.html">Zur Seite <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="tl sub" href="https://augenweide-webdesign.de/" target="_blank" rel="noopener">augenweide-webdesign.de <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><span class="pchk">erreichbar · geprüft 26.11.</span></span>
@@ -532,17 +536,17 @@ tr.me .who b::after{content:"  ich";font:500 11px var(--mono);color:var(--blue)}
 
 
 <section class="sec" id="board"><div class="wrap">
-<div class="head"><h2>Die Nachtschicht.</h2><p>Alle, die öffentlich bauen. Sieh, wer gerade wach ist, vernetz dich und schick eine Anfrage.</p></div>
+<div class="head"><h2>Die Nachtschicht.</h2><p>Ein Board für alle, die öffentlich bauen. Punkte gibt es für belegtes Liefern, nicht für Follower. Wer im Monat vorne liegt, bekommt ein Produkt aus <a href="https://onepromptclub.de" rel="noopener">onepromptclub.de</a>.</p></div>
 <div class="cstrip">
-<div class="cs"><small>gerade wach</small><b><em id="cwach">0</em> Builder</b><span>Blaues Quadrat am Bild heißt: gerade aktiv.</span></div>
-<div class="cs"><small>Builder der Woche</small><b id="cbest">–</b><span id="cbestp"></span></div>
-<div class="cs"><small>dein Platz</small><b>noch frei</b><span>Trag dich ein, dann stehst du nächste Woche hier.</span></div>
+<div class="cs"><small>Saison 1</small><b><em id="cplatz">0</em> / <span id="cmax">30</span> Plätze</b><span id="cwarte">Die ersten 30 sind dabei.</span></div>
+<div class="cs"><small>vorne diese Woche</small><b id="cbest">noch niemand</b><span id="cbestp">Der erste Check-in entscheidet.</span></div>
+<div class="cs"><small>heute geliefert</small><b><em id="cheute">0</em> Builder</b><span>Blaues Quadrat am Bild: heute ein Beleg eingereicht.</span></div>
 </div>
 <div class="lb">
 <div class="lbh">
-<div style="display:grid;gap:2px"><h3>Builder Board</h3><span class="meta">Beispieldaten bis zum Start · alle Builder</span></div>
+<div style="display:grid;gap:2px"><h3>Builder Board</h3><span class="meta" id="lbmeta">wird geladen …</span></div>
 <div class="seg" role="group" aria-label="Zeitraum">
-<button type="button" data-p="w" aria-pressed="true">7 T</button><button type="button" data-p="m" aria-pressed="false">30 T</button><button type="button" data-p="a" aria-pressed="false">Gesamt</button>
+<button type="button" data-p="w" aria-pressed="true">Woche</button><button type="button" data-p="m" aria-pressed="false">30 T</button><button type="button" data-p="a" aria-pressed="false">Gesamt</button>
 </div>
 </div>
 <div class="tbl"><table id="lbt">
@@ -551,25 +555,19 @@ tr.me .who b::after{content:"  ich";font:500 11px var(--mono);color:var(--blue)}
 <th scope="col"><button type="button" data-k="delta">Δ Vorw.<span class="sa">↓</span></button></th>
 <th scope="col"><button type="button" data-k="name">Builder<span class="sa">↓</span></button></th>
 <th scope="col"><button type="button" data-k="proj">Baut gerade<span class="sa">↓</span></button></th>
-<th scope="col" class="r"><button type="button" data-k="posts">Posts<span class="sa">↓</span></button></th>
-<th scope="col" class="r"><button type="button" data-k="streak">Streak<span class="sa">↓</span></button></th>
-<th scope="col"><button type="button" data-k="wach">Wach?<span class="sa">↓</span></button></th>
-<th scope="col"><span style="display:block;padding:12px 10px">Vernetzen</span></th>
+<th scope="col" class="r"><button type="button" data-k="pts">Punkte<span class="sa">↓</span></button></th>
+<th scope="col" class="r"><button type="button" data-k="streak">Serie<span class="sa">↓</span></button></th>
+<th scope="col" class="r"><button type="button" data-k="woerter" title="Selbst gemeldet über LocalFlow, zählt nicht für den Rang">Prompt-Wörter*<span class="sa">↓</span></button></th>
+<th scope="col" class="r"><button type="button" data-k="agent" title="Selbst gemeldet, zählt nicht für den Rang">Agentic h*<span class="sa">↓</span></button></th>
+<th scope="col" class="r"><button type="button" data-k="hebel" title="Agentenstunden je Sprechstunde, selbst gemeldet">Hebel*<span class="sa">↓</span></button></th>
 </tr></thead>
 <tbody id="lbb"></tbody>
 </table></div>
-<p class="cnote" id="cnote" hidden>Anfrage vorgemerkt. Freundschaftsanfragen gehen raus, sobald das Board live ist. Trag dich unten ein, damit du sie dann auch bekommst.</p>
+<p class="cnote" id="cnote" hidden></p>
 <div class="lbf">
-<p>Rang nach öffentlichen Posts im Zeitraum, bei Gleichstand nach Streak. <b>Wer eingetragen ist, kann Anfragen schicken und bekommen.</b></p>
-<button class="pill solid" type="button" id="joinbtn" aria-expanded="false" aria-controls="join">Eintragen</button>
+<p>1 Punkt pro Tag mit einem öffentlichen Beleg (Post, Commit, Launch). Rang nach Punkten, bei Gleichstand nach Serie. Serie = Wochen am Stück mit mindestens 3 Check-ins. Montag startet die Woche neu. <b>* LocalFlow-Werte sind selbst gemeldet: sie zeigen, wer wie arbeitet, entscheiden aber nie über Rang oder Preis.</b></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill solid" href="nacht.html">Beitreten</a><a class="pill" href="https://github.com/enzolorenz100-cmyk/sleeplessenzo/issues/new?template=checkin.yml" rel="noopener">Check-in</a></div>
 </div>
-<form class="join" id="join" hidden novalidate>
-<label for="j1">Name<input id="j1" autocomplete="name" placeholder="Vor- und Nachname"></label>
-<label for="j2">Handle<input id="j2" placeholder="@"></label>
-<label for="j3">Was baust du?<input id="j3" placeholder="z. B. eine App für Vereine"></label>
-<button class="pill" type="submit">Eintrag senden</button>
-<p class="ok" id="joinok" hidden>Danke. Das Board ist noch nicht angebunden und speichert deinen Eintrag noch nicht. Sobald es live ist, trägst du dich hier wirklich ein.</p>
-</form>
 </div>
 </div></section>
 
@@ -691,59 +689,46 @@ F.forEach(function(f,fi){var s=fi*31+7;function r(){s=(s*9301+49297)%233280;retu
  row.innerHTML='<span class="nm"></span><span class="bars" role="img" aria-label="Aktivität der letzten 45 Tage, Simulation">'+b+'</span><span class="r">'+act+'/45 T</span>';
  row.firstChild.textContent=f[0];ups.appendChild(row)});
 
-/* ---- Leaderboard (Beispieldaten) ---- */
-var IC={tt:'<svg class="pf" viewBox="0 0 16 16" fill="currentColor" aria-label="TikTok"><path d="M10.3 1.5c.3 1.6 1.3 2.7 2.9 2.9v2.2c-1 0-2-.3-2.9-.9v4.3c0 2.3-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4c.2 0 .4 0 .6.1v2.3a1.8 1.8 0 1 0 1.2 1.7V1.5h2.2z"/></svg>',
- ig:'<svg class="pf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-label="Instagram"><rect x="2" y="2" width="12" height="12" rx="3.4"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".5" fill="currentColor"/></svg>',
- x:'<svg class="pf" viewBox="0 0 16 16" fill="currentColor" aria-label="X"><path d="M9.4 6.8 14.6 1h-1.3L8.9 6 5.3 1H1l5.5 7.7L1 15h1.3l4.8-5.4 3.8 5.4H15L9.4 6.8zm-1.7 1.9-.6-.8L2.7 2h1.9l3.6 5 .6.8 4.6 6.3h-1.9L7.7 8.7z"/></svg>',
- yt:'<svg class="pf" viewBox="0 0 16 16" fill="currentColor" aria-label="YouTube"><path d="M15 4.8c-.2-.7-.7-1.2-1.4-1.4C12.4 3 8 3 8 3s-4.4 0-5.6.4c-.7.2-1.2.7-1.4 1.4C.7 6 .7 8 .7 8s0 2 .3 3.2c.2.7.7 1.2 1.4 1.4C3.6 13 8 13 8 13s4.4 0 5.6-.4c.7-.2 1.2-.7 1.4-1.4.3-1.2.3-3.2.3-3.2s0-2-.3-3.2zM6.5 10.1V5.9L10.2 8l-3.7 2.1z"/></svg>'};
-var CHK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M5.3 8.2 7.1 10l3.6-3.8"/></svg>';
-/* name, handle, plattform, projekt, posts[w,m,a], delta[w,m,a], streak, follower[w,m,a], offen, verifiziert */
-var B=[
-['Enzo','sleeplessenzo','tt','Jarvis, Augenweide und 304',[12,45,150],[1,2,0],30,[0,0,0],1,1,1],
-['Builder 01','handle-folgt','tt','Kerzen-Shop mit KI-Produktbildern',[14,52,188],[2,0,1],41,[612,2210,8140],1,1,1],
-['Builder 02','handle-folgt','x','Rechnungs-App für Handwerker',[13,49,231],[-1,1,0],63,[388,1904,12450],1,1,0],
-['Builder 03','handle-folgt','ig','Lern-App für Pflegekräfte',[12,44,120],[3,2,3],28,[1021,3530,7720],0,1,1],
-['Builder 04','handle-folgt','yt','Newsletter-Tool für Vereine',[11,47,160],[0,-1,-1],35,[204,1180,5300],1,1,0],
-['Builder 05','handle-folgt','tt','Second-Hand-Shop für Kinderkleidung',[11,38,96],[-2,0,2],19,[845,2604,4390],0,1,0],
-['Builder 06','handle-folgt','ig','Barbershop-Buchung per WhatsApp',[10,41,143],[4,3,0],22,[310,1450,6020],1,0,1],
-['Builder 07','handle-folgt','x','KI-Protokolle für Meetings',[10,36,77],[1,-2,4],14,[96,620,1890],1,1,1],
-['Builder 08','handle-folgt','yt','Tischler-Werkstatt, digital',[9,30,201],[-3,-1,-2],9,[130,890,9900],0,1,0],
-['Builder 09','handle-folgt','tt','Rezepte-App mit Einkaufsliste',[9,33,64],[0,2,1],17,[1430,3120,3980],0,0,1],
-['Builder 10','handle-folgt','x','Open-Source-Kassensystem',[8,35,110],[2,-1,-1],12,[72,510,2840],1,1,0],
-['Builder 11','handle-folgt','ig','Schmuck aus recyceltem Silber',[8,27,58],[-1,1,2],11,[260,940,1720],0,1,0],
-['Builder 12','handle-folgt','tt','Fitness-Plan für Schichtarbeiter',[7,29,85],[-2,-3,0],7,[540,1610,3300],0,0,1],
-['Builder 13','handle-folgt','yt','Steuer-Erklärungen in 10 Minuten',[6,24,49],[1,0,-2],6,[48,330,980],1,0,0],
-['Builder 14','handle-folgt','x','Agentur-Dashboard für Freelancer',[5,21,92],[0,1,-1],5,[31,240,1630],1,1,1],
-['Builder 15','handle-folgt','ig','Keramik-Shop, Drops jeden Freitag',[4,18,40],[-1,-2,1],3,[120,410,760],0,1,0],
-['Builder 16','handle-folgt','tt','KI-Bewerbungsfotos',[3,12,30],[0,0,0],2,[88,260,610],0,0,0]];
-var SENT={};var PI={w:0,m:1,a:2},per='w',sk='rank',dir=1;
-var tb=document.getElementById('lbb');
-function fmt(n){return n.toLocaleString('de-DE')}
-function rows(){var i=PI[per];var r=B.map(function(b){return {name:b[0],h:b[1],pf:b[2],proj:b[3],posts:b[4][i],delta:b[5][i],streak:b[6],fol:b[7][i],open:b[8],ver:b[9],wach:b[10],me:b[0]==='Enzo'}});
- r.sort(function(a,b){return b.posts-a.posts||b.streak-a.streak});r.forEach(function(x,k){x.rank=k+1});return r}
+/* ---- Nachtschicht-Board: echte Daten aus data/board.json (GitHub-Issues, stündlich) ---- */
+var IC={TikTok:'tt',Instagram:'ig',X:'x',YouTube:'yt'};
+var DATA=null,per='w',sk='rank',dir=1,tb=document.getElementById('lbb');
+function fmt(n){return n==null?'–':Number(n).toLocaleString('de-DE',{maximumFractionDigits:1})}
+function rows(){if(!DATA)return[];var key={w:'w',m:'m',a:'a'}[per];
+ var g=DATA.builder.filter(function(z){return !z.host}).map(function(z){return z});
+ g.sort(function(a,b){return b[key]-a[key]||b.streak-a.streak||(a.seit<b.seit?-1:1)});
+ var out=g.map(function(z,k){return mk(z,k+1,key)});
+ DATA.builder.filter(function(z){return z.host}).forEach(function(z){out.push(mk(z,null,key))});return out}
+function mk(z,rank,key){var lf=z.lf||{};return {z:z,rank:rank==null?999:rank,host:z.host,name:z.name,proj:z.projekt,pts:z[key],streak:z.streak,delta:per==='w'&&z.delta!=null?z.delta:0,
+ woerter:lf.woerter==null?-1:lf.woerter,agent:lf.agent_h==null?-1:lf.agent_h,hebel:lf.hebel==null?-1:lf.hebel}}
+function cell(tr,cls,txt){var td=document.createElement('td');if(cls)td.className=cls;td.textContent=txt;tr.appendChild(td);return td}
 function render(){var r=rows();
- r.sort(function(a,b){var A=a[sk],Bv=b[sk];if(typeof A==='string')return dir*A.localeCompare(Bv,'de');return dir*(A-Bv)});
- tb.innerHTML='';r.forEach(function(x){var tr=document.createElement('tr');if(x.rank<=3)tr.className='top';if(x.me)tr.className='me';
-  var dl=x.delta>0?'<span class="dl u">▲ '+x.delta+'</span>':x.delta<0?'<span class="dl d">▼ '+(-x.delta)+'</span>':'<span class="dl z">–</span>';
-  var ini=x.me?'EL':x.name.slice(-2);
-  tr.innerHTML='<td class="rk">'+x.rank+'</td><td>'+dl+'</td>'+
-  '<td><div style="display:flex;gap:12px;align-items:center"><span class="av'+(x.wach?' on':'')+'" aria-hidden="true">'+ini+'</span><span class="who"><b></b><span>'+IC[x.pf]+'<em style="font-style:normal"></em></span></span></div></td>'+
-  '<td class="pj"></td><td class="r">'+x.posts+'</td><td class="r">'+x.streak+' T</td>'+
-  '<td><span class="wk'+(x.wach?' on':'')+'"><i></i>'+(x.wach?'wach':'schläft')+'</span></td>'+
-  '<td>'+(x.me?'':'<button type="button" class="cn">+ Vernetzen</button>')+'</td>';
-  tr.querySelector('.who b').textContent=x.name;tr.querySelector('.who em').textContent='@'+x.h;tr.querySelector('.pj').textContent=x.proj;tr.querySelector('.pj').title=x.proj;
-  var cb=tr.querySelector('.cn');if(cb){if(SENT[x.name]){cb.className='cn sent';cb.textContent='Angefragt'}cb.addEventListener('click',function(){SENT[x.name]=1;cb.className='cn sent';cb.textContent='Angefragt';document.getElementById('cnote').hidden=false})}
+ r.sort(function(a,b){if(a.host!==b.host)return a.host?1:-1;var A=a[sk],B=b[sk];if(typeof A==='string')return dir*A.localeCompare(B,'de');return dir*(A-B)});
+ tb.textContent='';
+ if(!r.filter(function(x){return !x.host}).length){var e=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='empty';td.textContent='Noch niemand eingetragen. Saison 1 startet mit dir: beitreten, heute einen Beleg posten, Check-in schicken.';e.appendChild(td);tb.appendChild(e)}
+ r.forEach(function(x){var tr=document.createElement('tr');if(x.host)tr.className='me';else if(x.rank<=3&&x.pts>0)tr.className='top';
+  cell(tr,'rk',x.host?'Gast-geber':String(x.rank));
+  var dtd=document.createElement('td'),ds=document.createElement('span');ds.className='dl '+(x.delta>0?'u':x.delta<0?'d':'z');ds.textContent=x.delta>0?'▲ '+x.delta:x.delta<0?'▼ '+(-x.delta):'–';dtd.appendChild(ds);tr.appendChild(dtd);
+  var w=document.createElement('td'),box=document.createElement('div');box.style.cssText='display:flex;gap:12px;align-items:center';
+  var av=document.createElement('span');av.className='av'+(x.z.heute?' on':'');av.setAttribute('aria-hidden','true');av.textContent=(x.name||'?').slice(0,2).toUpperCase();
+  var who=document.createElement('span');who.className='who';var nb=document.createElement('b');nb.textContent=x.name;var hs=document.createElement(x.z.profil?'a':'span');
+  if(x.z.profil){hs.href=x.z.profil;hs.rel='noopener nofollow ugc';hs.target='_blank'}hs.textContent='@'+(x.z.handle||x.z.login)+(x.z.plattform?' · '+x.z.plattform:'');
+  who.appendChild(nb);who.appendChild(hs);box.appendChild(av);box.appendChild(who);w.appendChild(box);tr.appendChild(w);
+  var pj=cell(tr,'pj',x.proj||'');pj.title=x.proj||'';
+  cell(tr,'r',x.host?'–':String(x.pts));cell(tr,'r',x.streak?x.streak+' W':'–');
+  var lf=x.z.lf||{},src=lf.quelle==='localflow'?' (LocalFlow)':lf.quelle?' (selbst)':'';
+  [lf.woerter,lf.agent_h,lf.hebel].forEach(function(v){var t=cell(tr,'r lfv',v==null?'–':fmt(v));if(v!=null)t.title='selbst gemeldet'+src});
   tb.appendChild(tr)});
- var all=rows();document.getElementById('cwach').textContent=all.filter(function(x){return x.wach}).length;var bw=all.filter(function(x){return !x.me})[0];document.getElementById('cbest').textContent=bw.name;document.getElementById('cbestp').textContent=bw.proj;
- document.querySelectorAll('#lbt th').forEach(function(th){var b=th.querySelector('button');if(!b)return;if(b.dataset.k===sk){th.setAttribute('aria-sort',dir===1?'ascending':'descending');th.querySelector('.sa').textContent=dir===1?'↑':'↓'}else{th.removeAttribute('aria-sort');th.querySelector('.sa').textContent='↓'}})}
+ document.querySelectorAll('#lbt th').forEach(function(th){var b=th.querySelector('button');if(!b)return;var s=th.querySelector('.sa');if(b.dataset.k===sk){th.setAttribute('aria-sort',dir===1?'ascending':'descending');s.textContent=dir===1?'↑':'↓'}else{th.removeAttribute('aria-sort');s.textContent='↓'}})}
+function kopf(){var d=DATA;document.getElementById('cplatz').textContent=d.belegt;document.getElementById('cmax').textContent=d.plaetze;
+ document.getElementById('cwarte').textContent=d.warteliste?d.warteliste+' auf der Warteliste.':(d.plaetze-d.belegt)+' Plätze frei.';
+ var g=d.builder.filter(function(z){return !z.host&&z.w>0}).sort(function(a,b){return b.w-a.w||b.streak-a.streak});
+ if(g[0]){document.getElementById('cbest').textContent=g[0].name;document.getElementById('cbestp').textContent=g[0].w+' Punkte · '+(g[0].projekt||'')}
+ document.getElementById('cheute').textContent=d.builder.filter(function(z){return z.heute&&!z.host}).length;
+ var t=new Date(d.stand);document.getElementById('lbmeta').textContent='Live aus GitHub · Stand '+t.toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · Woche ab '+d.woche_ab.split('-').reverse().join('.')}
 document.querySelectorAll('#lbt th button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;if(sk===k)dir=-dir;else{sk=k;dir=(k==='rank'||k==='name'||k==='proj')?1:-1}render()})});
 document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){per=b.dataset.p;document.querySelectorAll('.seg button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});render()})});
-render();
-
-/* ---- Formulare (noch ohne Speicher) ---- */
-var jb=document.getElementById('joinbtn'),jf=document.getElementById('join');
-jb.addEventListener('click',function(){jf.hidden=!jf.hidden;jb.setAttribute('aria-expanded',String(!jf.hidden));if(!jf.hidden)document.getElementById('j1').focus()});
-jf.addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('joinok').hidden=false});
+fetch('data/board.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){DATA=d;kopf();render()}).catch(function(e){
+ document.getElementById('lbmeta').textContent='Board gerade nicht erreichbar';var n=document.getElementById('cnote');n.hidden=false;n.textContent='Die Board-Daten konnten nicht geladen werden ('+e.message+'). Das ist ein Ladefehler, kein leeres Board. Bitte später neu laden.'});
 })();
 </script>
 <script>

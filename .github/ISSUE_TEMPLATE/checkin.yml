@@ -1,0 +1,44 @@
+name: Check-in (heute geliefert)
+description: Ein öffentlicher Post oder Launch von heute = 1 Punkt. Höchstens 1 Punkt pro Tag.
+title: "Check-in"
+labels: ["checkin"]
+body:
+  - type: markdown
+    attributes:
+      value: Nur wer der Nachtschicht beigetreten ist, bekommt Punkte. Das Issue wird nach dem Zählen automatisch geschlossen.
+  - type: input
+    id: handle
+    attributes:
+      label: Handle
+      placeholder: lea.baut
+  - type: input
+    id: link
+    attributes:
+      label: Beleg-Link
+      description: Link zu deinem öffentlichen Post, Commit oder Launch von heute.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: lf_woerter
+    attributes:
+      label: LocalFlow Wörter (7 Tage)
+      description: Optional. Füllt LocalFlow über „Für die Nachtschicht teilen“ selbst aus.
+  - type: input
+    id: lf_diktate
+    attributes:
+      label: LocalFlow Diktate (7 Tage)
+  - type: input
+    id: lf_minuten
+    attributes:
+      label: LocalFlow Sprechminuten (7 Tage)
+  - type: input
+    id: agent_stunden
+    attributes:
+      label: Agentic Hours (7 Tage)
+      description: Aktive Stunden deiner KI-Agenten, z. B. aus LocalFlow gemessen.
+  - type: input
+    id: quelle
+    attributes:
+      label: Quelle
+      description: Wird von LocalFlow gesetzt, sonst leer lassen.
