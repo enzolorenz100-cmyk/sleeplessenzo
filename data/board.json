@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-27T17:13+01:00",
+ "stand": "2026-11-27T17:18+01:00",
  "woche_ab": "2026-11-23",
  "plaetze": 30,
  "belegt": 0,
@@ -67,8 +67,7 @@
    "heute": false,
    "rang": null,
    "delta": null,
-   "avatar": "data/avatare/enzolorenz100-cmyk.jpg",
-   "avatar_quelle": "tiktok"
+   "avatar": "data/avatare/enzolorenz100-cmyk.jpg"
   }
  ]
 }
