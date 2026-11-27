@@ -38,6 +38,18 @@ body:
     validations:
       required: true
   - type: input
+    id: tiktok
+    attributes:
+      label: TikTok-Handle
+      description: Optional. Dein Profilbild kommt von hier und dein TikTok wird auf dem Board verlinkt.
+      placeholder: lea.baut
+  - type: input
+    id: instagram
+    attributes:
+      label: Instagram-Handle
+      description: Optional. Wird auf dem Board verlinkt, damit man sich vernetzen kann.
+      placeholder: lea.baut
+  - type: input
     id: projekt
     attributes:
       label: Was baust du gerade?

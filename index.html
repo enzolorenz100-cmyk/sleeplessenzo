@@ -394,7 +394,7 @@ tr.me .who b::after{content:"  ich";font:500 11px var(--mono);color:var(--blue)}
 <canvas id="grid" aria-hidden="true"></canvas>
 <div class="navbar"><div class="navwrap"><nav class="nav" aria-label="Hauptnavigation">
 <a class="home" href="index.html"><span class="wm" aria-label="sleepless enzo"><span aria-hidden="true">sleepless enz</span><svg class="lo" viewBox="0 0 128 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width="17"/><rect x="106.8" y="31.8" width="6.5" height="6.5" opacity="0.39"/><rect x="112.5" y="51.0" width="4.7" height="4.7" opacity="0.63"/><rect x="99.7" y="7.6" width="4.7" height="4.7" opacity="0.40"/><rect x="120.4" y="39.7" width="4.9" height="4.9" opacity="0.47"/><rect x="121.8" y="60.5" width="6.2" height="6.2" opacity="0.57"/><rect x="93.5" y="83.0" width="7.1" height="7.1" opacity="0.51"/><rect x="100.4" y="18.3" width="5.4" height="5.4" opacity="0.80"/><rect x="109.3" y="16.8" width="6.4" height="6.4" opacity="0.55"/><rect x="107.0" y="51.7" width="4.7" height="4.7" opacity="0.46"/></svg></span></a>
-<ul><li><a href="#wach">Wach?</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#board">Leaderboard</a></li><li><a href="news.html">KI-News</a></li></ul>
+<ul><li><a href="#wach">Wach?</a></li><li><a href="#projekte">Projekte</a></li><li><a href="board.html">Leaderboard</a></li><li><a href="news.html">KI-News</a></li></ul>
 <div class="right"><span class="live" aria-live="off"><span class="dot"></span><span class="t" id="navclock">UTC</span></span><a class="pill solid" href="#board">Bau mit</a></div>
 </nav></div></div>
 <div class="page">
@@ -536,7 +536,7 @@ tr.me .who b::after{content:"  ich";font:500 11px var(--mono);color:var(--blue)}
 
 
 <section class="sec" id="board"><div class="wrap">
-<div class="head"><h2>Die Nachtschicht.</h2><p>Ein Board für alle, die öffentlich bauen. Punkte gibt es für belegtes Liefern, nicht für Follower. Wer im Monat vorne liegt, bekommt ein Produkt aus <a href="https://onepromptclub.de" rel="noopener">onepromptclub.de</a>.</p></div>
+<div class="head"><h2>Die Nachtschicht.</h2><p>Ein Board für alle, die öffentlich bauen. Punkte gibt es für belegtes Liefern, nicht für Follower. Wer im Monat vorne liegt, bekommt ein Produkt aus <a href="https://onepromptclub.de" rel="noopener">onepromptclub.de</a>. <a href="board.html">Ganzes Board mit Profilen ansehen →</a></p></div>
 <div class="cstrip">
 <div class="cs"><small>Saison 1</small><b><em id="cplatz">0</em> / <span id="cmax">30</span> Plätze</b><span id="cwarte">Die ersten 30 sind dabei.</span></div>
 <div class="cs"><small>vorne diese Woche</small><b id="cbest">noch niemand</b><span id="cbestp">Der erste Check-in entscheidet.</span></div>
@@ -709,7 +709,7 @@ function render(){var r=rows();
   cell(tr,'rk',x.host?'Gast-geber':String(x.rank));
   var dtd=document.createElement('td'),ds=document.createElement('span');ds.className='dl '+(x.delta>0?'u':x.delta<0?'d':'z');ds.textContent=x.delta>0?'▲ '+x.delta:x.delta<0?'▼ '+(-x.delta):'–';dtd.appendChild(ds);tr.appendChild(dtd);
   var w=document.createElement('td'),box=document.createElement('div');box.style.cssText='display:flex;gap:12px;align-items:center';
-  var av=document.createElement('span');av.className='av'+(x.z.heute?' on':'');av.setAttribute('aria-hidden','true');av.textContent=(x.name||'?').slice(0,2).toUpperCase();
+  var av=document.createElement('span');av.className='av'+(x.z.heute?' on':'');av.setAttribute('aria-hidden','true');av.textContent=(x.name||'?').slice(0,2).toUpperCase();if(x.z.avatar&&/^data\/avatare\/[A-Za-z0-9._-]+$/.test(x.z.avatar)){var im=document.createElement('img');im.src=x.z.avatar;im.alt='';im.loading='lazy';im.style.cssText='width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block';im.onerror=function(){im.remove()};av.textContent='';av.appendChild(im)}
   var who=document.createElement('span');who.className='who';var nb=document.createElement('b');nb.textContent=x.name;var hs=document.createElement(x.z.profil?'a':'span');
   if(x.z.profil){hs.href=x.z.profil;hs.rel='noopener nofollow ugc';hs.target='_blank'}hs.textContent='@'+(x.z.handle||x.z.login)+(x.z.plattform?' · '+x.z.plattform:'');
   who.appendChild(nb);who.appendChild(hs);box.appendChild(av);box.appendChild(who);w.appendChild(box);tr.appendChild(w);

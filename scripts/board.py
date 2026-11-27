@@ -10,6 +10,8 @@ HOST = "enzolorenz100-cmyk"          # Enzo: eigene Zeile, nicht im Ranking
 PLAETZE = 30
 TZ = ZoneInfo("Europe/Berlin")
 URL_RE = re.compile(r"^https://[^\s<>\"']{4,300}$")
+HANDLE_RE = re.compile(r"^[A-Za-z0-9._]{1,30}$")
+AV_DIR = "data/avatare"
 
 def api(path, method="GET", body=None):
     req = urllib.request.Request(f"https://api.github.com/repos/{REPO}{path}", method=method,
@@ -45,6 +47,10 @@ def zahl(s):
 
 def kurz(s, n): return re.sub(r"\s+", " ", s or "").strip()[:n]
 
+def handle(s):
+    h = kurz(s, 40).lstrip("@").strip("/")
+    return h if HANDLE_RE.match(h) else ""
+
 def woche(dt):  # Montag 00:00 Berlin der Woche von dt
     t = dt.astimezone(TZ); return (t - timedelta(days=t.weekday())).date()
 
@@ -58,13 +64,16 @@ def baue(beitritte, checkins, jetzt):
         if "[X] Ich bin mindestens 18" not in f.get("Bestätigung", ""): continue
         profil = f.get("Profil-Link", "")
         seen.add(login)
-        leute[login] = {"login": login, "name": kurz(f.get("Anzeigename"), 40) or login,
+        plat, hd = kurz(f.get("Plattform"), 20), handle(f.get("Handle"))
+        leute[login] = {"tiktok": handle(f.get("TikTok-Handle")) or (hd if plat == "TikTok" else ""),
+            "instagram": handle(f.get("Instagram-Handle")) or (hd if plat == "Instagram" else ""),"login": login, "name": kurz(f.get("Anzeigename"), 40) or login,
             "handle": kurz(f.get("Handle"), 40).lstrip("@"), "plattform": kurz(f.get("Plattform"), 20),
             "profil": profil if URL_RE.match(profil) else "", "projekt": kurz(f.get("Was baust du gerade?"), 90),
             "host": login == HOST, "seit": i["created_at"][:10], "issue": i["number"], "tage": set(), "lf": None}
     if HOST not in leute:  # Gastgeber-Zeile auch ohne eigenes Beitritts-Issue
         leute[HOST] = {"login": HOST, "name": "Enzo", "handle": "sleeplessenzo", "plattform": "TikTok",
             "profil": "https://www.tiktok.com/@sleeplessenzo", "projekt": "Jarvis, 304 und diese Seite",
+            "tiktok": "sleeplessenzo", "instagram": "",
             "host": True, "seit": "2026-11-27", "issue": None, "tage": set(), "lf": None}
     gaeste = [l for l in leute if not leute[l]["host"]]
     mitglieder = set(gaeste[:PLAETZE]) | {l for l in leute if leute[l]["host"]}
@@ -84,6 +93,7 @@ def baue(beitritte, checkins, jetzt):
     zeilen = []
     for login in mitglieder:
         p = leute[login]; tage = p.pop("tage")
+        p["verlauf"] = [1 if (heute - timedelta(days=27 - k)) in tage else 0 for k in range(28)]
         def im(a, b): return sum(1 for d in tage if a <= d < b)
         woch = im(w0, w0 + timedelta(days=7)); vorw = im(vw0, w0)
         streak, ws = 0, w0 if woch >= 3 else vw0
@@ -115,6 +125,30 @@ def baue(beitritte, checkins, jetzt):
             "plaetze": PLAETZE, "belegt": len([z for z in zeilen if not z["host"]]), "warteliste": warte,
             "kennzahlen": kennzahlen, "builder": zeilen}
 
+def avatare(daten, jetzt_ts):
+    """Profilbild je Builder: TikTok (über unavatar.io), sonst GitHub. Liegt danach im eigenen Repo,
+    Besucher laden also nichts von Dritten. Instagram liefert ohne Bezahlschlüssel nichts (gemessen 27.11.: 403)."""
+    os.makedirs(AV_DIR, exist_ok=True)
+    for z in daten["builder"]:
+        alt = [f for f in os.listdir(AV_DIR) if f.startswith(z["login"] + ".")]
+        if alt and jetzt_ts - os.path.getmtime(os.path.join(AV_DIR, alt[0])) < 7 * 86400:
+            z["avatar"] = f"{AV_DIR}/{alt[0]}"; continue
+        quellen = ([f"https://unavatar.io/tiktok/{z['tiktok']}?fallback=false"] if z.get("tiktok") else []) + \
+                  [f"https://avatars.githubusercontent.com/{z['login']}?s=240"]
+        for url in quellen:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nachtschicht-board"}), timeout=25) as r:
+                    typ, roh = r.headers.get("Content-Type", ""), r.read(600_000)
+                endung = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}.get(typ.split(";")[0])
+                if not endung or len(roh) < 500: continue
+                for f in alt: os.remove(os.path.join(AV_DIR, f))
+                ziel = f"{AV_DIR}/{z['login']}.{endung}"; open(ziel, "wb").write(roh)
+                z["avatar"] = ziel; z["avatar_quelle"] = "tiktok" if "unavatar" in url else "github"; break
+            except Exception as e:
+                print("Avatar fehlgeschlagen", z["login"], url.split("?")[0], e, file=sys.stderr)
+        else:
+            if alt: z["avatar"] = f"{AV_DIR}/{alt[0]}"
+
 def melde(nr, text):
     try: api(f"/issues/{nr}/comments", "POST", {"body": text})
     except Exception as e: print("Kommentar fehlgeschlagen", nr, e, file=sys.stderr)
@@ -142,5 +176,6 @@ if __name__ == "__main__":
                 api(f"/issues/{i['number']}", "PATCH", {"state": "closed", "state_reason": "completed"})
         daten = baue(b, issues("checkin"), jetzt)
     os.makedirs("data", exist_ok=True)
+    avatare(daten, jetzt.timestamp())
     json.dump(daten, open("data/board.json", "w"), ensure_ascii=False, indent=1, default=str)
     print(f"board.json: {daten['belegt']}/{daten['plaetze']} belegt, Warteliste {daten['warteliste']}")
