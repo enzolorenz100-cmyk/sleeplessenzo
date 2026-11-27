@@ -102,8 +102,18 @@ def baue(beitritte, checkins, jetzt):
     for z in zeilen:
         z["rang"] = rw.get(z["login"]); z["delta"] = (rv[z["login"]] - rw[z["login"]]) if z["vw"] and not z["host"] else None
     zeilen.sort(key=lambda z: (z["host"], z["rang"] or 0))
+    # Kennzahlen fürs Lagebild: nur aus den Issues gezählt, keine Besucherdaten.
+    def tag(i): return datetime.fromisoformat(i["created_at"].replace("Z", "+00:00")).astimezone(TZ).date()
+    gez = [c for c in checkins if c["user"]["login"] in mitglieder]
+    lf_zeilen = [z["lf"] for z in zeilen if z.get("lf")]
+    kennzahlen = {"beitritt_issues": len(beitritte), "beitritte_heute": sum(1 for i in beitritte if tag(i) == heute),
+        "checkins_heute": sum(1 for c in gez if tag(c) == heute), "checkins_7d": sum(1 for c in gez if (heute - tag(c)).days < 7),
+        "checkins_abgelehnt_7d": sum(1 for c in checkins if c["user"]["login"] not in mitglieder and (heute - tag(c)).days < 7),
+        "aktiv_heute": sum(1 for z in zeilen if z["heute"]), "lf_meldungen": len(lf_zeilen),
+        "lf_woerter_7d": sum((l.get("woerter") or 0) for l in lf_zeilen), "agent_h_7d": sum((l.get("agent_h") or 0) for l in lf_zeilen)}
     return {"stand": jetzt.astimezone(TZ).isoformat(timespec="minutes"), "woche_ab": w0.isoformat(),
-            "plaetze": PLAETZE, "belegt": len([z for z in zeilen if not z["host"]]), "warteliste": warte, "builder": zeilen}
+            "plaetze": PLAETZE, "belegt": len([z for z in zeilen if not z["host"]]), "warteliste": warte,
+            "kennzahlen": kennzahlen, "builder": zeilen}
 
 def melde(nr, text):
     try: api(f"/issues/{nr}/comments", "POST", {"body": text})
