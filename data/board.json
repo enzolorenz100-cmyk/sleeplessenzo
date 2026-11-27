@@ -1,9 +1,20 @@
 {
- "stand": "2026-11-27T01:44+01:00",
+ "stand": "2026-11-27T02:34+01:00",
  "woche_ab": "2026-11-23",
  "plaetze": 30,
  "belegt": 0,
  "warteliste": 0,
+ "kennzahlen": {
+  "beitritt_issues": 0,
+  "beitritte_heute": 0,
+  "checkins_heute": 0,
+  "checkins_7d": 0,
+  "checkins_abgelehnt_7d": 0,
+  "aktiv_heute": 0,
+  "lf_meldungen": 0,
+  "lf_woerter_7d": 0,
+  "agent_h_7d": 0
+ },
  "builder": [
   {
    "login": "enzolorenz100-cmyk",
