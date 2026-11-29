@@ -1,0 +1,566 @@
+{
+ "gemessen_am": "2026-11-29",
+ "projects": [
+  {
+   "id": "304supply",
+   "name": "304 Supply",
+   "group": "marke",
+   "stand": "Shop und TikTok-Konto laufen; Produktbilder und Shop-Anbindung sind offen.",
+   "next": "Jedes Produkt einmal sauber an den Models zeigen.",
+   "steps": [
+    {
+     "t": "Shop live",
+     "done": true
+    },
+    {
+     "t": "Funnel-Konzept entschieden",
+     "done": true
+    },
+    {
+     "t": "Wettbewerber-Audit und Funnel-Prototyp",
+     "done": true
+    },
+    {
+     "t": "Jedes Produkt einmal sauber an den Models",
+     "done": false
+    },
+    {
+     "t": "TikTok-Konto postet regelmäßig",
+     "done": true
+    },
+    {
+     "t": "TikTok-Shop-Anbindung",
+     "done": false
+    },
+    {
+     "t": "Messbare Verkäufe durch Content",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "kunde-1",
+   "name": "Marke im Aufbau",
+   "group": "kunde",
+   "stand": "Ziel gesetzt, Merch-Entwurf liegt vor, Freigabe offen.",
+   "next": "Merch-Entwurf freigeben.",
+   "steps": [
+    {
+     "t": "Marke und Ziel gesetzt",
+     "done": true
+    },
+    {
+     "t": "Merch-Idee entworfen",
+     "done": true
+    },
+    {
+     "t": "Merch freigegeben",
+     "done": false
+    },
+    {
+     "t": "Erster Händler gewonnen",
+     "done": false
+    },
+    {
+     "t": "Ziel-Händlerzahl erreicht",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "augenweide",
+   "name": "Augenweide",
+   "group": "marke",
+   "stand": "Website läuft, ein Lead ist vorbereitet; Erstkontakt und erster Abschluss stehen aus.",
+   "next": "Erstkontakt zum vorbereiteten Lead.",
+   "steps": [
+    {
+     "t": "Website live",
+     "done": true
+    },
+    {
+     "t": "Code gepflegt (Datenschutz-Update)",
+     "done": true
+    },
+    {
+     "t": "Erster Pitch erstellt",
+     "done": true
+    },
+    {
+     "t": "Lead analysiert, Einseiter gebaut",
+     "done": true
+    },
+    {
+     "t": "Erstkontakt erfolgt",
+     "done": false
+    },
+    {
+     "t": "Erster zahlender Kunde",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "backbone",
+   "name": "Backbone",
+   "group": "marke",
+   "stand": "Seite mit Paketen, Case Study, Dashboard-Demo und Free Tools ist live.",
+   "next": "Ersten Kunden über das Einstiegspaket gewinnen.",
+   "steps": [
+    {
+     "t": "Struktur entschieden: Agentur und AI Visuals",
+     "done": true
+    },
+    {
+     "t": "Website live",
+     "done": true
+    },
+    {
+     "t": "Pakete live",
+     "done": true
+    },
+    {
+     "t": "Case Study online",
+     "done": true
+    },
+    {
+     "t": "Kunden-Dashboard und Free Tools als Demo",
+     "done": true
+    },
+    {
+     "t": "Kunden-Dashboard mit echten Daten",
+     "done": false
+    },
+    {
+     "t": "Erster zahlender Kunde",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "shop-1",
+   "name": "Schmuck-Shop",
+   "group": "marke",
+   "stand": "Shop läuft und Bestellungen kommen; Bildbestand und regelmäßiges Posten sind nicht fertig.",
+   "next": "Restliche Produktbilder; Posting-Plan wieder aufnehmen.",
+   "steps": [
+    {
+     "t": "Shop live",
+     "done": true
+    },
+    {
+     "t": "Models festgelegt",
+     "done": true
+    },
+    {
+     "t": "Gesichter der Models fertig",
+     "done": true
+    },
+    {
+     "t": "Produktbilder komplett",
+     "done": false
+    },
+    {
+     "t": "Slideshows posten regelmäßig",
+     "done": false
+    },
+    {
+     "t": "Bestellungen laufen",
+     "done": true
+    },
+    {
+     "t": "Stabile Verkäufe",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "kunde-2",
+   "name": "Kundenprojekt Gastro & Freizeit",
+   "group": "kunde",
+   "stand": "Analyse, Creatives und Strategie-Entwurf liegen vor.",
+   "next": "Gesamtplan fertigstellen und vorlegen.",
+   "steps": [
+    {
+     "t": "Content- und Ads-Analyse",
+     "done": true
+    },
+    {
+     "t": "Ad-Creatives gebaut",
+     "done": true
+    },
+    {
+     "t": "Strategie als Entwurf",
+     "done": true
+    },
+    {
+     "t": "Freigabe durch den Kunden",
+     "done": false
+    },
+    {
+     "t": "Ads laufen live",
+     "done": false
+    },
+    {
+     "t": "Messbare Buchungen durch Ads",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "kunde-3",
+   "name": "Agentur-Dashboard",
+   "group": "kunde",
+   "stand": "Website und Dashboard laufen; Kundenportal noch nicht geprüft.",
+   "next": "Kundenportal prüfen.",
+   "steps": [
+    {
+     "t": "Website live",
+     "done": true
+    },
+    {
+     "t": "Impressum live",
+     "done": true
+    },
+    {
+     "t": "Dashboard mit Login im Einsatz",
+     "done": true
+    },
+    {
+     "t": "Struktur als Vorlage übernommen",
+     "done": true
+    },
+    {
+     "t": "Kundenportal nutzbar",
+     "done": false
+    },
+    {
+     "t": "Alle Beteiligten arbeiten damit",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "jarvis",
+   "name": "Jarvis",
+   "group": "software",
+   "stand": "Entwicklung läuft täglich; Abnahme ist für Mitte Dezember gesetzt.",
+   "next": "UI fertig, Worker an, 7-Tage-Test starten.",
+   "steps": [
+    {
+     "t": "Cockpit live",
+     "done": true
+    },
+    {
+     "t": "Entwicklung aktiv",
+     "done": true
+    },
+    {
+     "t": "Großaudit gestartet",
+     "done": true
+    },
+    {
+     "t": "Termin und Abnahmegrößen gesetzt",
+     "done": true
+    },
+    {
+     "t": "Worker an, jeden Tag eine autonome Aufgabe, 7 Tage",
+     "done": false
+    },
+    {
+     "t": "UI abgenommen",
+     "done": false
+    },
+    {
+     "t": "Läuft ohne Rettungseingriffe",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "kunde-4",
+   "name": "Kundenprojekt Onlineshop",
+   "group": "kunde",
+   "stand": "Material und Mail-Flows stehen, Aktionsseite ist Entwurf.",
+   "next": "Aktionsseite abstimmen.",
+   "steps": [
+    {
+     "t": "Marken- und Shop-Material gesichert",
+     "done": true
+    },
+    {
+     "t": "Material übergeben",
+     "done": true
+    },
+    {
+     "t": "Mail-Flows korrigiert und geprüft",
+     "done": true
+    },
+    {
+     "t": "Website erreichbar",
+     "done": true
+    },
+    {
+     "t": "Aktionsseite live",
+     "done": false
+    },
+    {
+     "t": "Verkaufsziel pro Tag erreicht",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "kunde-5",
+   "name": "Kundenprojekt Freizeit",
+   "group": "kunde",
+   "stand": "Website läuft; Analyse und Aktionsentwurf liegen vor.",
+   "next": "Plan vorlegen und Rückmeldung einholen.",
+   "steps": [
+    {
+     "t": "Website live",
+     "done": true
+    },
+    {
+     "t": "Content-/Ads-Analyse",
+     "done": true
+    },
+    {
+     "t": "Ads-Tool Aufbau",
+     "done": true
+    },
+    {
+     "t": "Aktion als Entwurf",
+     "done": true
+    },
+    {
+     "t": "Freigabe durch den Kunden",
+     "done": false
+    },
+    {
+     "t": "Messbare Buchungen durch Marketing",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "localflow",
+   "name": "LocalFlow",
+   "group": "software",
+   "stand": "Läuft auf Enzos Mac; die Leaderboard-Anbindung wartet auf Prüfung.",
+   "next": "Leaderboard-Anbindung mergen.",
+   "steps": [
+    {
+     "t": "Code im Repo",
+     "done": true
+    },
+    {
+     "t": "Läuft wieder auf dem Mac",
+     "done": true
+    },
+    {
+     "t": "Leaderboard-Anbindung gebaut",
+     "done": true
+    },
+    {
+     "t": "Anbindung gemergt",
+     "done": false
+    },
+    {
+     "t": "Freebie hinter Funnel",
+     "done": false
+    },
+    {
+     "t": "Nutzer außer Enzo",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "personal-brand",
+   "name": "sleepless enzo",
+   "group": "marke",
+   "stand": "Seite, Board und Funnels sind live; Punkt-Porträt-Hero ist live (29.11.).",
+   "next": "Erste TikToks zur Marke.",
+   "steps": [
+    {
+     "t": "Website sleeplessenzo.com live",
+     "done": true
+    },
+    {
+     "t": "Leaderboard live",
+     "done": true
+    },
+    {
+     "t": "Lagebild mit Kennzahlen",
+     "done": true
+    },
+    {
+     "t": "Drei Lead-Funnels gebaut",
+     "done": true
+    },
+    {
+     "t": "Punkt-Porträt-Hero auf der Seite",
+     "done": false
+    },
+    {
+     "t": "Erste Mitglieder/Leads",
+     "done": false
+    },
+    {
+     "t": "Reichweite durch die Marke",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "shop-2",
+   "name": "Shop-Netz",
+   "group": "marke",
+   "stand": "Shops und Statistikseite laufen.",
+   "next": "Zahlen aus der Statistik automatisch einlesen.",
+   "steps": [
+    {
+     "t": "Erster Shop live",
+     "done": true
+    },
+    {
+     "t": "Live-Statistik erreichbar",
+     "done": true
+    },
+    {
+     "t": "Umbau und Content-Material",
+     "done": true
+    },
+    {
+     "t": "Alle Shops verkaufen",
+     "done": false
+    },
+    {
+     "t": "Wiederkehrende Bestellungen",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "kunde-6",
+   "name": "Kundenprojekt Gastronomie",
+   "group": "kunde",
+   "stand": "Website läuft; Saison- und Kollaborationsideen liegen als Entwurf vor.",
+   "next": "Gesamtplan vorlegen.",
+   "steps": [
+    {
+     "t": "Website live",
+     "done": true
+    },
+    {
+     "t": "Neue-Saison-Plan",
+     "done": true
+    },
+    {
+     "t": "Kollaboration",
+     "done": false
+    },
+    {
+     "t": "Digitale Stempelkarte",
+     "done": false
+    },
+    {
+     "t": "Messbarer Effekt",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "tiktok-ig-shop",
+   "name": "TikTok & Instagram Shop",
+   "group": "marke",
+   "stand": "Strategie und Posting laufen; Affiliate und Shop-Weg stehen aus.",
+   "next": "Affiliate beantragen.",
+   "steps": [
+    {
+     "t": "Strategie: Affiliate und faceless",
+     "done": true
+    },
+    {
+     "t": "Regel für den Shop-Weg entschieden",
+     "done": true
+    },
+    {
+     "t": "Posting-Automatik läuft",
+     "done": true
+    },
+    {
+     "t": "Affiliate aktiv",
+     "done": false
+    },
+    {
+     "t": "Shop-Weg mit Versand",
+     "done": false
+    },
+    {
+     "t": "Erster Verkauf",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "software-1",
+   "name": "Software-Projekt",
+   "group": "software",
+   "stand": "Website und TikTok-Konto existieren; Ziel noch offen.",
+   "next": "Ziel in einem Satz festlegen.",
+   "steps": [
+    {
+     "t": "Website live",
+     "done": true
+    },
+    {
+     "t": "Impressum live",
+     "done": false
+    },
+    {
+     "t": "TikTok-Konto aktiv",
+     "done": true
+    },
+    {
+     "t": "Ziel in einem Satz definiert",
+     "done": false
+    },
+    {
+     "t": "Erster Verkauf",
+     "done": false
+    }
+   ]
+  },
+  {
+   "id": "upswing",
+   "name": "Upswing",
+   "group": "software",
+   "stand": "Warteliste-Seite ist live; Software noch nicht gebaut.",
+   "next": "Ziel festlegen.",
+   "steps": [
+    {
+     "t": "Warteliste-Seite live",
+     "done": true
+    },
+    {
+     "t": "Projekt als Software angelegt",
+     "done": true
+    },
+    {
+     "t": "Eigene Produktseite",
+     "done": false
+    },
+    {
+     "t": "Erste Version der Software",
+     "done": false
+    },
+    {
+     "t": "Erste Nutzer",
+     "done": false
+    }
+   ]
+  }
+ ]
+}
