@@ -60,13 +60,13 @@ function draw(){
  const nodes=[{id:'enzo',t:'Enzo',k:'me',fx:W/2,fy:H/2}];const links=[];
  Object.keys(G).forEach(g=>{if(P.some(p=>p.group===g)){nodes.push({id:'g:'+g,t:G[g],k:'grp',g});links.push({source:'enzo',target:'g:'+g,l:110})}});
  P.forEach(p=>{nodes.push({id:p.id,t:p.name,k:'p',g:p.group,p});links.push({source:'g:'+p.group,target:p.id,l:80})});
- const root=svg.append('g');svg.call(d3.zoom().scaleExtent([.4,3]).on('zoom',e=>root.attr('transform',e.transform)));
+ const root=svg.append('g'),zoom=d3.zoom().scaleExtent([.3,3]).on('zoom',e=>root.attr('transform',e.transform));svg.call(zoom);
  const E=root.append('g').selectAll('line').data(links).join('line').attr('class','edge');
  const N=root.append('g').selectAll('g').data(nodes).join('g').attr('class','n');
  const arc=d3.arc();
  N.each(function(d){const g=d3.select(this);
   if(d.k==='me'){g.append('circle').attr('r',34).attr('fill','none').attr('stroke','rgba(10,108,240,.35)');g.append('circle').attr('r',26).attr('fill','var(--blue)');g.append('text').attr('text-anchor','middle').attr('dy',4).style('fill','#fff').style('stroke','none').text('Enzo')}
-  else if(d.k==='grp'){g.append('circle').attr('r',7).attr('fill',col(d.g));g.append('text').attr('x',12).attr('dy',4).style('fill','var(--mut)').text(d.t)}
+  else if(d.k==='grp'){g.append('circle').attr('r',7).attr('fill',col(d.g));g.append('text').attr('y',-13).attr('text-anchor','middle').style('fill','var(--mut)').text(d.t)}
   else{const q=pct(d.p),r=17;d.r=r;
    g.append('circle').attr('r',r).attr('class','ring-bg');
    g.append('path').attr('d',arc({innerRadius:r-3.5,outerRadius:r,startAngle:0,endAngle:2*Math.PI})).attr('fill','var(--guide)');
@@ -75,9 +75,18 @@ function draw(){
    g.append('text').attr('y',r+15).attr('text-anchor','middle').text(d.t);
    g.on('click',(e)=>{e.stopPropagation();openA(d)})}});
  svg.on('click',closeA);
+ // Beschriftungen messen: Kollision nach Textbreite, sonst ueberlappen lange Namen die Gruppen-Ueberschriften (Fehler 29.11.)
+ N.each(function(d){let w=0;d3.select(this).selectAll('text').each(function(){try{w=Math.max(w,this.getComputedTextLength())}catch(_){}});d.w=w});
+ const narrow=W<700,tick=()=>{E.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);N.attr('transform',d=>`translate(${d.x},${d.y})`)};
  const sim=d3.forceSimulation(nodes).force('l',d3.forceLink(links).id(d=>d.id).distance(d=>d.l).strength(.9))
-  .force('c',d3.forceManyBody().strength(d=>d.k==='p'?-260:-500)).force('x',d3.forceX(W/2).strength(.04)).force('y',d3.forceY(H/2).strength(.06))
-  .force('col',d3.forceCollide(d=>d.k==='p'?42:20)).on('tick',()=>{E.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);N.attr('transform',d=>`translate(${d.x},${d.y})`)});
+  .force('c',d3.forceManyBody().strength(d=>d.k==='p'?-260:-500)).force('x',d3.forceX(W/2).strength(narrow?.14:.04)).force('y',d3.forceY(H/2).strength(narrow?.02:.06))
+  .force('col',d3.forceCollide(d=>d.k==='me'?40:d.k==='grp'?Math.max(22,d.w/2+10):Math.max(42,d.w/2+12)).iterations(3)).stop();
+ for(let i=0;i<400;i++)sim.tick();tick();sim.on('tick',tick);
+ // Ganzes Netz in den sichtbaren Bereich unter dem Kopf einpassen
+ const top=(document.querySelector('header').getBoundingClientRect().bottom||60)+16,bot=H-40;
+ let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;nodes.forEach(d=>{const hw=Math.max(d.k==='me'?34:20,(d.w||0)/2+6);x0=Math.min(x0,d.x-hw);x1=Math.max(x1,d.x+hw);y0=Math.min(y0,d.y-(d.k==='grp'?28:36));y1=Math.max(y1,d.y+(d.k==='p'?40:36))});
+ const k=Math.max(.3,Math.min(1.25,(W-24)/(x1-x0),(bot-top)/(y1-y0)));
+ svg.call(zoom.transform,d3.zoomIdentity.translate(W/2-k*(x0+x1)/2,(top+bot)/2-k*(y0+y1)/2).scale(k));
  N.filter(d=>d.k!=='me').call(d3.drag().on('start',(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y}).on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y}).on('end',(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
  window._hl=id=>{N.classed('dim',d=>id&&d.k==='p'&&d.id!==id);E.classed('on',l=>id&&l.target.id===id)};
  const h=decodeURIComponent(location.hash.slice(1));if(h){const d=nodes.find(n=>n.id===h);if(d)setTimeout(()=>openA(d),600)}

@@ -138,32 +138,49 @@ h1,h2,h3{font-weight:500;text-wrap:balance}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--ink-fg)}
 .find{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 16px;min-width:min(260px,100%)}
 .find:focus{outline:none;border-color:var(--fg)}
-/* Podest */
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:14px}
-.pod{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-s);padding:26px 18px 0;display:grid;justify-items:center;text-align:center;gap:6px;cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
-.pod:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.pod.p1{order:2}.pod.p2{order:1}.pod.p3{order:3}
-.pod .crown{position:absolute;top:14px;left:16px;font:500 11.5px var(--mono);letter-spacing:.05em;color:var(--faint)}
-.pod.p1 .crown{color:var(--bad)}
-.pod .nm{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
-.pod .hd{font:400 12.5px var(--mono);color:var(--mut)}
-.pod .soc{margin-top:4px}
-.pod .base{align-self:end;width:calc(100% + 36px);margin-top:16px;background:var(--hi);border-top:1px solid var(--line);display:grid;place-items:center;gap:2px;padding:14px 0}
-.pod.p1 .base{height:132px;background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
-.pod.p2 .base{height:100px}.pod.p3 .base{height:78px}
-.pod .base b{font:500 clamp(1.8rem,3.2vw,2.6rem)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.pod .base small{font:400 11.5px var(--mono);opacity:.7}
-.pod.frei,.pod.frei *{text-decoration:none;color:inherit}
-.pod.frei{border-style:dashed;box-shadow:none;background:transparent}
-.pod.frei .nm{color:var(--mut);font-weight:500}
-@media (max-width:640px){.podium{gap:8px}.pod{padding:22px 8px 0}.pod .nm{font-size:14.5px}.pod .hd,.pod .soc{display:none}.pod .base{width:calc(100% + 16px)}.pod.p1 .base{height:104px}.pod.p2 .base{height:80px}.pod.p3 .base{height:64px}}
+/* Rennen (Variante C, Vorbild Strava): jede Bahn eine Woche, Ziellinie = Sonntag 24:00 */
+.race{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-s);padding:16px 22px 14px;margin-bottom:14px}
+.rtop{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font:400 11.5px var(--mono);color:var(--faint);letter-spacing:.04em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--line2);margin-bottom:6px}
+.rtop b{color:var(--fg);font-weight:500}
+.lane,.rax{display:grid;grid-template-columns:200px minmax(0,1fr) 52px;gap:18px;align-items:center}
+.lane{height:54px}
+.lane .nm{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}
+.lane .nm .av{--s:32px}
+.lane .nm .tx{min-width:0}
+.lane .nm b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .nm small{display:block;font:400 11.5px var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane.frei .nm{cursor:default;text-decoration:none}
+.lane.frei .nm b{color:var(--faint);font-weight:500}
+.lane.frei .av{border-style:dashed;background:transparent;color:var(--faint)}
+.lane.frei .trk{opacity:.5}
+.trk{position:relative;height:100%;background-image:radial-gradient(circle,var(--dot) 1.1px,transparent 1.6px);background-size:calc(100%/7) 100%;background-position:0 50%;background-repeat:repeat-x}
+.trk::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line)}
+.trk::after{content:"";position:absolute;right:0;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--fg) 0 4px,transparent 4px 8px);opacity:.55}
+.trk .heute{position:absolute;top:0;bottom:0;background:var(--hi);border-radius:6px}
+.rn{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--card),0 6px 14px -4px rgba(0,0,0,.4);transition:left 1.4s cubic-bezier(.16,1,.3,1);z-index:1}
+.rn::before{content:"";position:absolute;right:11px;top:6px;height:4px;width:var(--tr,0px);background:linear-gradient(90deg,transparent,rgba(11,11,11,.28));border-radius:2px}
+.rn.ld{background:var(--bad)}
+.rn.ld::before{background:linear-gradient(90deg,transparent,rgba(199,61,50,.4))}
+.rn.warte{background:var(--card);border:1.5px dashed var(--faint);box-shadow:none}
+.lane .pt{font:600 20px var(--sans);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lane.frei .pt{color:var(--faint);font-weight:400}
+.rax{font:400 11.5px var(--mono);color:var(--faint);padding-top:8px;margin-top:4px;border-top:1px solid var(--line2)}
+.rax .d{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.rax .d.n{display:flex;justify-content:space-between}
+.rax .d .td{color:var(--fg)}
+.rax .z{text-align:right}
+.start{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:14px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px}
+.start b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.start span{display:block;font-size:14px;color:var(--mut);max-width:52ch}
+.start .cta{display:flex;gap:8px;flex-wrap:wrap}
+.keys{font-size:12.5px;color:var(--faint);margin:0 2px 18px}
+.keys kbd{font:400 11.5px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--card)}
+@media (max-width:640px){.race{padding:14px 14px 10px}.lane,.rax{grid-template-columns:112px minmax(0,1fr) 30px;gap:10px}.lane .nm{gap:8px}.lane .nm .av{--s:26px}.lane .nm small{display:none}.lane .pt{font-size:17px}.keys{display:none}.rax .d span{font-size:10.5px}}
 /* Avatar */
 .av{--s:44px;width:var(--s);height:var(--s);border-radius:50%;flex:none;position:relative;display:grid;place-items:center;background:var(--hi);border:1px solid var(--line);font:600 calc(var(--s)*.34) var(--sans);letter-spacing:-.02em;color:var(--mut)}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .av.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ok)}
 .av.on::before{content:"";position:absolute;right:-1px;bottom:-1px;width:calc(var(--s)*.26);height:calc(var(--s)*.26);border-radius:50%;background:var(--ok);border:2px solid var(--card);z-index:1}
-.pod .av{--s:84px}.pod.p1 .av{--s:108px}
-@media (max-width:640px){.pod .av{--s:58px}.pod.p1 .av{--s:72px}}
 /* Social-Knöpfe */
 .soc{display:inline-flex;gap:6px}
 .soc a{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg);background:var(--card);transition:background .2s,border-color .2s}
@@ -251,11 +268,12 @@ h1,h2,h3{font-weight:500;text-wrap:balance}
 <main class="lbx">
 <div class="wrap">
 <p class="demo" id="demo">VORSCHAU mit Beispieldaten. Diese Namen sind erfunden und stehen nicht auf dem echten Board. <a href="board.html">Zum echten Board</a></p>
-<div class="lbhead"><div><span class="proj">Die Nachtschicht · Saison 1</span><h1>Das Board. <em>Wer liefert, steht oben.</em></h1><p class="lead">Ein Punkt pro Tag mit öffentlichem Beleg. Follower zählen nicht. Klick auf eine Person, um ihr Profil zu sehen und ihr zu folgen.</p></div>
+<div class="lbhead"><div><span class="proj">Die Nachtschicht · Saison 1</span><h1>Das Rennen der Woche. <em>Wer liefert, fährt vorne.</em></h1><p class="lead">Jeder Punkt ist ein Tag mit öffentlichem Beleg. Montag startet alles bei null, Sonntag um Mitternacht wird abgerechnet. Follower zählen nicht. Klick auf eine Person, um ihr Profil zu sehen und ihr zu folgen.</p></div>
 <div class="cta"><a class="pill solid" href="https://github.com/enzolorenz100-cmyk/sleeplessenzo/issues/new?template=beitreten.yml" rel="noopener">Platz sichern <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pill" href="https://github.com/enzolorenz100-cmyk/sleeplessenzo/issues/new?template=checkin.yml" rel="noopener">Check-in</a></div></div>
 <div class="stats" aria-label="Kennzahlen"><div><small>Plätze</small><b id="s1">–</b><span id="s1b">von 30</span></div><div><small>Heute geliefert</small><b id="s2">–</b><span>Builder mit Beleg</span></div><div><small>Belege diese Woche</small><b id="s3">–</b><span>alle zusammen</span></div><div><small>Neue Woche in</small><b id="s4">–</b><span>Montag 00:00</span></div></div>
 <div class="ctrl"><div class="seg" role="group" aria-label="Zeitraum"><button data-k="w" aria-pressed="true">Woche</button><button data-k="m" aria-pressed="false">30 Tage</button><button data-k="a" aria-pressed="false">Gesamt</button></div><input class="find" id="find" type="search" placeholder="Name oder Projekt suchen" aria-label="Suchen"></div>
-<div class="podium" id="pod"></div>
+<div class="race" id="race" aria-label="Rennbahn: Punkte je Builder"></div>
+<p class="keys"><kbd>/</kbd> sucht, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> wechselt den Zeitraum</p>
 <div class="rows" id="rows" role="table" aria-label="Rangliste"></div>
 <div id="err"></div>
 <div class="host" id="host" hidden></div>
@@ -352,12 +370,23 @@ function dl(z){if(K!=='w'||z.delta==null)return '<span class="dl z">–</span>';
 function liste(){var b=(D.builder||[]).filter(function(z){return !z.host});
  b.sort(function(x,y){return (y[K]||0)-(x[K]||0)||(y.streak||0)-(x.streak||0)||String(x.name).localeCompare(y.name)});
  var r=0,last=null;b.forEach(function(z,i){if(z[K]!==last){r=i+1;last=z[K]}z._r=r});return b}
+var TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'],ANIM=true,JOIN='https://github.com/enzolorenz100-cmyk/sleeplessenzo/issues/new?template=beitreten.yml',CHK='https://github.com/enzolorenz100-cmyk/sleeplessenzo/issues/new?template=checkin.yml';
+function rennen(b,q){var plz=D.plaetze||30,mx=7,vis=b.filter(function(z){return !q||(z.name+' '+z.handle+' '+z.projekt).toLowerCase().indexOf(q)>=0});
+ b.forEach(function(z){mx=Math.max(mx,z[K]||0)});
+ var lead=b.length&&(b[0][K]||0)>0?b[0][K]:-1,td=(new Date().getDay()+6)%7,ho=(D.builder||[]).filter(function(z){return z.host})[0];
+ function bahn(z,sub,host){var v=z[K]||0,x=Math.min(100,v/mx*100),cl='rn'+(v===0?' warte':(!host&&v===lead?' ld':''));
+  return '<div class="lane"><span class="nm" data-l="'+e(z.login)+'" tabindex="0">'+av(z)+'<span class="tx"><b>'+e(z.name)+'</b><small>'+sub+'</small></span></span><div class="trk">'+(K==='w'?'<i class="heute" style="left:'+(td/7*100)+'%;width:'+(100/7)+'%"></i>':'')+'<span class="'+cl+'" data-x="'+x+'" style="left:'+(ANIM?0:x)+'%;--tr:'+Math.min(64,v*9)+'px" title="'+v+' Punkte"></span></div><span class="pt">'+v+'</span></div>'}
+ var o='<div class="rtop"><span><b>'+(K==='w'?'Rennen der Woche':K==='m'?'Rennen über 30 Tage':'Gesamtwertung')+'</b>'+(K==='w'&&D.woche_ab&&!DEMO?' · ab '+e(String(D.woche_ab).split('-').reverse().slice(0,2).join('.'))+'.':'')+'</span><span>'+(K==='w'?'Ziellinie Sonntag 24:00':'Ziel = Spitze')+'</span></div>';
+ vis.forEach(function(z){o+=bahn(z,'@'+e(z.handle||z.login)+(z.streak?' · '+z.streak+' W Serie':''),false)});
+ if(!q){var frei=Math.max(0,Math.min(5-b.length,plz-b.length));for(var f=0;f<frei;f++)o+='<div class="lane frei"><a class="nm" href="'+JOIN+'" rel="noopener"><span class="av">+</span><span class="tx"><b>Platz frei</b><small>Startplatz '+(b.length+f+1)+' von '+plz+'</small></span></a><div class="trk"><span class="rn warte" style="left:0"></span></div><span class="pt">–</span></div>';
+  if(ho)o+=bahn(ho,'außer Wertung',true)}
+ else if(!vis.length)o+='<div class="leer">Niemand auf der Bahn passt zur Suche.</div>';
+ o+='<div class="rax"><span></span><div class="d'+(K==='w'?'':' n')+'">'+(K==='w'?TAGE.map(function(t,i){return '<span'+(i===td?' class="td"':'')+'>'+t+'</span>'}).join(''):'<span>0</span><span>'+Math.round(mx/2)+'</span><span>'+mx+'</span>')+'</div><span class="z">Pkt</span></div>';
+ if(!q&&lead<0)o+='<div class="start"><div><b>Startaufstellung – reih dich ein.</b><span>'+(b.length?'Alle stehen noch an der Startlinie. Der erste Check-in der Woche setzt sich an die Spitze.':'Noch niemand auf der Bahn. Montag startet alles bei null, ein Punkt pro Tag mit öffentlichem Beleg.')+'</span></div><div class="cta"><a class="pill solid" href="'+JOIN+'" rel="noopener">Platz sichern</a><a class="pill" href="'+CHK+'" rel="noopener">Check-in</a></div></div>';
+ var R=document.getElementById('race');R.innerHTML=o;
+ if(ANIM){ANIM=false;requestAnimationFrame(function(){requestAnimationFrame(function(){R.querySelectorAll('.rn[data-x]').forEach(function(n){n.style.left=n.getAttribute('data-x')+'%'})})})}}
 function render(){var b=liste(),q=Q.toLowerCase(),plz=D.plaetze||30;
- // Podest: Platz 1-3, freie Plätze ehrlich als frei
- var p='';[0,1,2].forEach(function(i){var z=b[i],c='pod p'+(i+1);
-  if(!z){p+='<a class="'+c+' frei" href="https://github.com/enzolorenz100-cmyk/sleeplessenzo/issues/new?template=beitreten.yml" rel="noopener"><span class="crown">PLATZ '+(i+1)+'</span><span class="av">'+(i+1)+'</span><span class="nm">Platz frei</span><span class="hd">beitreten</span><span class="base"><b>–</b><small>Punkte</small></span></a>';return}
-  p+='<div class="'+c+'" data-l="'+e(z.login)+'" tabindex="0"><span class="crown">'+(i===0?'★ ':'')+'PLATZ '+z._r+'</span>'+av(z)+'<span class="nm">'+e(z.name)+'</span><span class="hd">@'+e(z.handle||z.login)+'</span>'+soc(z)+'<span class="base"><b>'+(z[K]||0)+'</b><small>Punkte</small></span></div>'});
- document.getElementById('pod').innerHTML=p;
+ rennen(b,q);
  var h='<div class="row kopf" role="row"><span>#</span><span></span><span>Builder</span><span class="hs">Projekt</span><span class="hs">Letzte 28 Tage</span><span class="r">Serie</span><span class="hs r">Links</span><span class="r">Punkte</span></div>';
  var vis=b.filter(function(z){return !q||(z.name+' '+z.handle+' '+z.projekt).toLowerCase().indexOf(q)>=0});
  vis.forEach(function(z){h+='<div class="row" role="row" data-l="'+e(z.login)+'" tabindex="0"><span class="rk">'+z._r+'</span>'+'<span>'+av(z)+'</span><span class="who"><span style="min-width:0"><b>'+e(z.name)+'</b><span>@'+e(z.handle||z.login)+'</span></span></span><span class="pj">'+e(z.projekt)+'</span>'+strip(z.verlauf)+'<span class="r flame">'+(z.streak?IC.fl+z.streak+' W':'–')+'</span><span class="hs r">'+soc(z)+'</span><span class="pts">'+(z[K]||0)+'</span></div>'});
@@ -388,9 +417,12 @@ function oeffne(l){var z=(D.builder||[]).filter(function(x){return x.login===l})
 function zu(){document.getElementById('drawer').classList.remove('on');document.getElementById('shade').classList.remove('on');document.getElementById('drawer').setAttribute('aria-hidden','true')}
 document.getElementById('dx').onclick=zu;document.getElementById('shade').onclick=zu;addEventListener('keydown',function(ev){if(ev.key==='Escape')zu()});
 function klick(ev){var c=ev.target.closest('[data-l]');if(c&&(ev.type==='click'||ev.key==='Enter'))oeffne(c.getAttribute('data-l'))}
-['pod','rows'].forEach(function(id){var n=document.getElementById(id);n.addEventListener('click',klick);n.addEventListener('keydown',klick)});
-document.querySelectorAll('.seg button').forEach(function(bt){bt.onclick=function(){K=bt.getAttribute('data-k');document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===bt)});render()}});
+['race','rows'].forEach(function(id){var n=document.getElementById(id);n.addEventListener('click',klick);n.addEventListener('keydown',klick)});
+document.querySelectorAll('.seg button').forEach(function(bt){bt.onclick=function(){K=bt.getAttribute('data-k');ANIM=true;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===bt)});render()}});
 document.getElementById('find').oninput=function(){Q=this.value.trim();render()};
+addEventListener('keydown',function(ev){var t=ev.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)||ev.metaKey||ev.ctrlKey||ev.altKey)return;
+ if(ev.key==='/'){ev.preventDefault();document.getElementById('find').focus();return}
+ var k={'1':'w','2':'m','3':'a'}[ev.key];if(k&&D){var bt=document.querySelector('.seg button[data-k="'+k+'"]');if(bt)bt.click()}});
 function demo(){var N=[['Lea Brandt','lea.baut','Notion-Templates für Studis',[1,1,0,1,1,1,1],5,3],['Jonas K.','jonas.ships','KI-Bewerbungscoach',[1,0,1,1,1,0,1],4,2],['Mira Okafor','mira.makes','Indie-Game in Godot',[1,1,1,0,1,0,0],3,4],['Tim Sauer','timbuilds','Shopify-App für Bundles',[0,1,1,0,1,0,0],3,1],['Sara Yilmaz','sara.codes','Telegram-Bot für WGs',[1,0,0,1,0,0,1],3,0],['Ben Hoff','benhoff.dev','Open-Source CLI',[0,0,1,0,1,0,0],2,1],['Nora Weiß','nora.design','Figma-Plugin',[0,0,0,1,0,0,0],1,0]];
  return {plaetze:30,belegt:N.length,warteliste:0,stand:new Date().toISOString(),builder:N.map(function(n,i){var v=[];for(var k=0;k<28;k++)v.push(k>=21?n[3][k-21]:((k*7+i*3)%5<2?1:0));
   return {login:'demo'+i,name:n[0],handle:n[1],tiktok:n[1],instagram:n[1],projekt:n[2],verlauf:v,w:n[4],m:v.filter(Boolean).length,a:v.filter(Boolean).length+4*i%7,streak:n[5],heute:!!v[27],delta:[1,-1,2,0,-2,null,1][i],host:false}})}}
